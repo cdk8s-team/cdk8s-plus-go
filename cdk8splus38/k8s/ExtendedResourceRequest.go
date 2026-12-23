@@ -1,0 +1,13 @@
+package k8s
+
+
+// ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+type ExtendedResourceRequest struct {
+	// capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+	//
+	// The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+	//
+	// The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+	Capacity *CapacityRequirements `field:"optional" json:"capacity" yaml:"capacity"`
+}
+

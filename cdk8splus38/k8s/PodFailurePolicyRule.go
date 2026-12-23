@@ -1,0 +1,31 @@
+package k8s
+
+
+// PodFailurePolicyRule describes how a pod failure is handled when the requirements are met.
+//
+// One of onExitCodes and onPodConditions, but not both, can be used in each rule.
+type PodFailurePolicyRule struct {
+	// action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:.
+	//
+	// - FailJob: indicates that the pod's job is marked as Failed and all
+	// running pods are terminated.
+	// - FailIndex: indicates that the pod's index is marked as Failed and will
+	// not be restarted.
+	// - Ignore: indicates that the counter towards the .backoffLimit is not
+	// incremented and a replacement pod is created.
+	// - Count: indicates that the pod is handled in the default way - the
+	// counter towards the .backoffLimit is incremented.
+	// Additional values are considered to be added in the future. Clients should react to an unknown action by skipping the rule.
+	Action *string `field:"required" json:"action" yaml:"action"`
+	// name of the pod failure policy rule.
+	//
+	// When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+	Name *string `field:"optional" json:"name" yaml:"name"`
+	// onExitCodes represents the requirement on the container exit codes.
+	OnExitCodes *PodFailurePolicyOnExitCodesRequirement `field:"optional" json:"onExitCodes" yaml:"onExitCodes"`
+	// onPodConditions represents the requirement on the pod conditions.
+	//
+	// The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+	OnPodConditions *[]*PodFailurePolicyOnPodConditionsPattern `field:"optional" json:"onPodConditions" yaml:"onPodConditions"`
+}
+
