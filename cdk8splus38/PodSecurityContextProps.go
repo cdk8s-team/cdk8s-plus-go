@@ -25,6 +25,16 @@ type PodSecurityContextProps struct {
 	// Default: - Group configured by container runtime.
 	//
 	Group *float64 `field:"optional" json:"group" yaml:"group"`
+	// A list of groups applied to the first process run in each container, in addition to the container's primary GID and fsGroup (if specified).
+	// Default: - No additional groups are added.
+	//
+	SupplementalGroups *[]*float64 `field:"optional" json:"supplementalGroups" yaml:"supplementalGroups"`
+	// Defines how supplemental groups of the first container processes are calculated.
+	// See: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#configure-fine-grained-supplementalgroups-control-for-a-pod
+	//
+	// Default: - Unset, Kubernetes uses SupplementalGroupsPolicy.MERGE.
+	//
+	SupplementalGroupsPolicy SupplementalGroupsPolicy `field:"optional" json:"supplementalGroupsPolicy" yaml:"supplementalGroupsPolicy"`
 	// Sysctls hold a list of namespaced sysctls used for the pod.
 	//
 	// Pods with unsupported sysctls (by the container runtime) might fail to launch.

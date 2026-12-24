@@ -11,6 +11,8 @@ type PodSecurityContext interface {
 	FsGroup() *float64
 	FsGroupChangePolicy() FsGroupChangePolicy
 	Group() *float64
+	SupplementalGroups() *[]*float64
+	SupplementalGroupsPolicy() SupplementalGroupsPolicy
 	Sysctls() *[]*Sysctl
 	User() *float64
 }
@@ -55,6 +57,26 @@ func (j *jsiiProxy_PodSecurityContext) Group() *float64 {
 	_jsii_.Get(
 		j,
 		"group",
+		&returns,
+	)
+	return returns
+}
+
+func (j *jsiiProxy_PodSecurityContext) SupplementalGroups() *[]*float64 {
+	var returns *[]*float64
+	_jsii_.Get(
+		j,
+		"supplementalGroups",
+		&returns,
+	)
+	return returns
+}
+
+func (j *jsiiProxy_PodSecurityContext) SupplementalGroupsPolicy() SupplementalGroupsPolicy {
+	var returns SupplementalGroupsPolicy
+	_jsii_.Get(
+		j,
+		"supplementalGroupsPolicy",
 		&returns,
 	)
 	return returns
