@@ -2014,6 +2014,8 @@ func init() {
 			_jsii_.MemberProperty{JsiiProperty: "fsGroup", GoGetter: "FsGroup"},
 			_jsii_.MemberProperty{JsiiProperty: "fsGroupChangePolicy", GoGetter: "FsGroupChangePolicy"},
 			_jsii_.MemberProperty{JsiiProperty: "group", GoGetter: "Group"},
+			_jsii_.MemberProperty{JsiiProperty: "supplementalGroups", GoGetter: "SupplementalGroups"},
+			_jsii_.MemberProperty{JsiiProperty: "supplementalGroupsPolicy", GoGetter: "SupplementalGroupsPolicy"},
 			_jsii_.MemberProperty{JsiiProperty: "sysctls", GoGetter: "Sysctls"},
 			_jsii_.MemberProperty{JsiiProperty: "user", GoGetter: "User"},
 		},
@@ -2550,6 +2552,14 @@ func init() {
 	_jsii_.RegisterStruct(
 		"cdk8s-plus-36.SubjectConfiguration",
 		reflect.TypeOf((*SubjectConfiguration)(nil)).Elem(),
+	)
+	_jsii_.RegisterEnum(
+		"cdk8s-plus-36.SupplementalGroupsPolicy",
+		reflect.TypeOf((*SupplementalGroupsPolicy)(nil)).Elem(),
+		map[string]interface{}{
+			"MERGE": SupplementalGroupsPolicy_MERGE,
+			"STRICT": SupplementalGroupsPolicy_STRICT,
+		},
 	)
 	_jsii_.RegisterStruct(
 		"cdk8s-plus-36.Sysctl",
